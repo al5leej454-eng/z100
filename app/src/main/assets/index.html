@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>مدمج الأكواد الذكي - APK</title>
+<style>
+  :root {
+    --bg: #090d16;
+    --panel: #111827;
+    --panel-2: #182235;
+    --border: #26334d;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #10b981;
+    --accent-2: #3b82f6;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 14px;
+    line-height: 1.55;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #111827, #172554);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .header h1 { margin: 0 0 6px; font-size: 1.25rem; }
+  .header p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+  .badge {
+    display: inline-block;
+    margin-top: 8px;
+    background: rgba(16,185,129,0.15);
+    color: #34d399;
+    border: 1px solid rgba(16,185,129,0.35);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .card-title { font-weight: 700; font-size: 1rem; margin-bottom: 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  select, input[type="text"], textarea {
+    width: 100%;
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 0.92rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  textarea { min-height: 150px; resize: vertical; }
+  textarea.instruction-box { min-height: 95px; font-family: inherit; }
+  button {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--text);
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+  }
+  button.primary {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #06281e;
+    border: none;
+    font-size: 1rem;
+  }
+  button.blue { background: rgba(59,130,246,0.2); border-color: rgba(59,130,246,0.45); color: #93c5fd; }
+  .modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+  .mode-btn.active {
+    background: rgba(16,185,129,0.18);
+    border-color: var(--accent);
+    color: #6ee7b7;
+  }
+  .file-pill {
+    font-size: 0.82rem;
+    color: #93c5fd;
+    background: rgba(59,130,246,0.12);
+    border: 1px solid rgba(59,130,246,0.3);
+    padding: 5px 10px;
+    border-radius: 10px;
+  }
+  .audit-box {
+    background: var(--panel-2);
+    border-right: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+  .audit-warn { border-right-color: var(--warn); }
+  .audit-err { border-right-color: var(--danger); }
+  .hidden { display: none; }
+  .save-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>مدمج الأكواد الذكي (أندرويد APK)</h1>
+    <p>دمج ذكي، تعديل بالكتابة أو برفع ملف، حقن وتوليد بايثون، فحص الكود، وحفظ النتيجة في ملف جديد.</p>
+    <span class="badge">HTML • CSS • JS • CJS • JSON • JSN</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">1. الملف أو الكود الأساسي</div>
+    <div class="row">
+      <button type="button" class="blue" onclick="triggerFilePick('main')">اختيار ملف من الجهاز</button>
+      <button type="button" onclick="loadDemoSample()">تجربة عينة منصة تعليمية</button>
+      <button type="button" onclick="clearMain()">مسح</button>
+      <span id="mainFileName" class="file-pill">lesson_page.html</span>
+    </div>
+    <div class="row">
+      <label for="langSelect" style="font-size:0.88rem;color:var(--muted);">نوع الملف / اللغة:</label>
+      <select id="langSelect" style="max-width:220px;">
+        <option value="html">HTML</option>
+        <option value="json">JSON</option>
+        <option value="jsn">JSN</option>
+        <option value="javascript">JavaScript (.js)</option>
+        <option value="cjs">CommonJS (.cjs)</option>
+        <option value="css">CSS</option>
+      </select>
+    </div>
+    <textarea id="sourceCode" placeholder="الصق الكود هنا أو اختر ملفاً من جهاز أندرويد..."></textarea>
+  </div>
+
+  <div class="card">
+    <div class="card-title">2. اختر طريقة التعديل أو الدمج</div>
+    <div class="modes">
+      <button type="button" class="mode-btn active" data-mode="smart_merge" onclick="setMode('smart_merge')">دمج ذكي</button>
+      <button type="button" class="mode-btn" data-mode="text_edit" onclick="setMode('text_edit')">تعديل بالكتابة</button>
+      <button type="button" class="mode-btn" data-mode="file_edit" onclick="setMode('file_edit')">تعديل برفع ملف</button>
+      <button type="button" class="mode-btn" data-mode="python_inject" onclick="setMode('python_inject')">حقن بايثون</button>
+    </div>
+
+    <div id="refFileSection" class="row hidden">
+      <button type="button" class="blue" onclick="triggerFilePick('ref')">رفع ملف مرجعي / بيانات</button>
+      <span id="refFileName" class="file-pill">لم يُرفع ملف إضافي</span>
+    </div>
+
+    <div id="textReplaceSection" class="row hidden">
+      <input type="text" id="findText" placeholder="النص المطلوب استبداله (اختياري إذا كان التعديل بالوصف)" />
+      <input type="text" id="replaceText" placeholder="النص البديل الجديد" />
+    </div>
+
+    <textarea id="instructionInput" class="instruction-box" placeholder="اكتب ما تريد دمجه أو تعديله، أو صف منطق بايثون المطلوب..."></textarea>
+
+    <div style="margin-top:12px;">
+      <button type="button" class="primary" onclick="runProcess()">تنفيذ وفحص الكود</button>
+    </div>
+  </div>
+
+  <div id="resultCard" class="card hidden">
+    <div class="card-title">3. الفحص وحفظ الكود في ملف جديد</div>
+    <div id="auditBox" class="audit-box"></div>
+
+    <div class="card-title" style="font-size:0.92rem;">الكود الناتج بعد التعديل / الدمج:</div>
+    <textarea id="outputCode"></textarea>
+
+    <div id="pythonBoxWrap" class="hidden" style="margin-top:12px;">
+      <div class="card-title" style="font-size:0.92rem;color:#6ee7b7;">سكربت بايثون المولّد للتطبيق:</div>
+      <textarea id="pythonScriptOutput"></textarea>
+    </div>
+
+    <div style="margin-top:14px;">
+      <div class="save-row">
+        <input type="text" id="newFileNameInput" placeholder="اسم الملف الجديد..." />
+        <button type="button" class="primary" style="width:auto;" onclick="saveAsNewFile()">حفظ في ملف جديد</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentMode = 'smart_merge';
+let refFileContent = '';
+
+function setMode(mode) {
+  currentMode = mode;
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  document.getElementById('refFileSection').classList.toggle('hidden', mode !== 'file_edit' && mode !== 'smart_merge');
+  document.getElementById('textReplaceSection').classList.toggle('hidden', mode !== 'text_edit');
+}
+
+function triggerFilePick(target) {
+  if (window.AndroidBridge && typeof window.AndroidBridge.pickFile === 'function') {
+    window.AndroidBridge.pickFile(target);
+  } else {
+    alert('منتقي الملفات الأصلي يعمل داخل تطبيق أندرويد APK.');
+  }
+}
+
+window.AndroidBridgeCallback = {
+  onFileLoaded: function(target, fileName, content) {
+    if (target === 'main') {
+      document.getElementById('mainFileName').textContent = fileName;
+      document.getElementById('sourceCode').value = content;
+      const ext = fileName.split('.').pop().toLowerCase();
+      const map = { html: 'html', json: 'json', jsn: 'jsn', js: 'javascript', cjs: 'cjs', css: 'css' };
+      if (map[ext]) document.getElementById('langSelect').value = map[ext];
+    } else {
+      document.getElementById('refFileName').textContent = fileName;
+      refFileContent = content;
+    }
+  },
+  onFileSaved: function(savedName) {
+    const box = document.getElementById('auditBox');
+    box.innerHTML += '<div><strong>تم الحفظ بنجاح في ملف جديد:</strong> ' + savedName + '</div>';
+  }
+};
+
+function loadDemoSample() {
+  document.getElementById('mainFileName').textContent = 'quiz_module.html';
+  document.getElementById('langSelect').value = 'html';
+  document.getElementById('sourceCode').value =
+`<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><title>اختبار الوحدة</title></head>
+<body>
+  <main id="app"><h1>مرحباً بك في المنصة التعليمية</h1></main>
+</body>
+</html>`;
+  document.getElementById('instructionInput').value =
+    'دمج قسم تعليمي جديد يعرض نسبة الإتقان والخطط العلاجية قبل إغلاق الصفحة.';
+}
+
+function clearMain() {
+  document.getElementById('sourceCode').value = '';
+}
+
+function auditCode(code, lang) {
+  const issues = [];
+  if (!code || !code.trim()) {
+    return { status: 'err', summary: 'الكود الناتج فارغ.', issues: ['لا يوجد محتوى لحفظه.'] };
+  }
+  if (lang === 'json' || lang === 'jsn') {
+    try {
+      JSON.parse(code);
+    } catch (e) {
+      issues.push('تنبيه صياغة JSON/JSN: ' + e.message);
+    }
+  }
+  const openBraces = (code.match(/\{/g) || []).length;
+  const closeBraces = (code.match(/\}/g) || []).length;
+  if (openBraces !== closeBraces) {
+    issues.push('عدم تطابق الأقواس المعقوفة { } (مفتوح: ' + openBraces + '، مغلق: ' + closeBraces + ').');
+  }
+  const openParens = (code.match(/\(/g) || []).length;
+  const closeParens = (code.match(/\)/g) || []).length;
+  if (openParens !== closeParens) {
+    issues.push('عدم تطابق الأقواس الهلالية ( ) (مفتوح: ' + openParens + '، مغلق: ' + closeParens + ').');
+  }
+  if (issues.length > 0) {
+    return { status: 'warn', summary: 'تم التنفيذ مع وجود ملاحظات فحص:', issues };
+  }
+  return { status: 'ok', summary: 'الفحص سليم: البنية والأقواس متوازنة.', issues: ['جاهز للحفظ في ملف جديد.'] };
+}
+
+function buildPythonScript(mode, findStr, replaceStr, instruction) {
+  return `import pathlib
+
+def apply_smart_edit(text: str) -> str:
+    # الوضع: ${mode} | التعليمات: ${instruction.replace(/\n/g, ' ')}
+    ${findStr ? `text = text.replace(${JSON.stringify(findStr)}, ${JSON.stringify(replaceStr)})` : '# تطبيق التعديل المنظم مع الحفاظ على بقية المحتوى'}
+    return text
+
+src = pathlib.Path("input_file")
+dst = pathlib.Path("output_file_new")
+dst.write_text(apply_smart_edit(src.read_text(encoding="utf-8")), encoding="utf-8")
+`;
+}
+
+function runProcess() {
+  const src = document.getElementById('sourceCode').value;
+  const lang = document.getElementById('langSelect').value;
+  const instruction = document.getElementById('instructionInput').value.trim();
+  const findStr = document.getElementById('findText').value;
+  const replaceStr = document.getElementById('replaceText').value;
+
+  let output = src;
+  let pyScript = '';
+
+  if (currentMode === 'text_edit' && findStr) {
+    output = src.split(findStr).join(replaceStr);
+  } else if (currentMode === 'smart_merge') {
+    const addition = instruction || '<!-- عنصر مدمج ذكي -->';
+    if (lang === 'html' && src.includes('</body>')) {
+      output = src.replace('</body>', '\n  <section class="smart-merged">' + addition + '</section>\n</body>');
+    } else {
+      output = src + '\n' + addition;
+    }
+  } else if (currentMode === 'file_edit') {
+    output = src + '\n' + (refFileContent || instruction);
+  } else if (currentMode === 'python_inject') {
+    pyScript = buildPythonScript(currentMode, findStr, replaceStr, instruction);
+    if (findStr) {
+      output = src.split(findStr).join(replaceStr);
+    } else if (instruction) {
+      output = src + '\n/* Python Logic: ' + instruction + ' */';
+    }
+  }
+
+  document.getElementById('outputCode').value = output;
+  const pyWrap = document.getElementById('pythonBoxWrap');
+  if (pyScript) {
+    pyWrap.classList.remove('hidden');
+    document.getElementById('pythonScriptOutput').value = pyScript;
+  } else {
+    pyWrap.classList.add('hidden');
+  }
+
+  const origName = document.getElementById('mainFileName').textContent || 'file.txt';
+  const dotIdx = origName.lastIndexOf('.');
+  const suggested = dotIdx > 0
+    ? origName.slice(0, dotIdx) + '_new' + origName.slice(dotIdx)
+    : origName + '_new';
+  document.getElementById('newFileNameInput').value = suggested;
+
+  const audit = auditCode(output, lang);
+  const auditBox = document.getElementById('auditBox');
+  auditBox.className = 'audit-box' + (audit.status === 'warn' ? ' audit-warn' : audit.status === 'err' ? ' audit-err' : '');
+  auditBox.innerHTML =
+    '<div><strong>' + audit.summary + '</strong></div>' +
+    '<ul style="margin:6px 0 0;padding-right:18px;">' +
+    audit.issues.map(i => '<li>' + i + '</li>').join('') +
+    '</ul>';
+
+  document.getElementById('resultCard').classList.remove('hidden');
+}
+
+function saveAsNewFile() {
+  const newName = document.getElementById('newFileNameInput').value.trim() || 'output_new.txt';
+  const content = document.getElementById('outputCode').value;
+  if (window.AndroidBridge && typeof window.AndroidBridge.saveAsNewFile === 'function') {
+    window.AndroidBridge.saveAsNewFile(newName, content);
+  } else {
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = newName;
+    a.click();
+  }
+}
+</script>
+</body>
+</html>
